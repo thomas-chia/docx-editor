@@ -1,0 +1,121 @@
+/* Page layout, printing and rendering fidelity (src/features/layout) */
+
+/* default tab stops every half inch (or settings.xml defaultTabStop) */
+.docx-page { tab-size: var(--docx-tab, 48px); }
+
+/* ---- paragraph borders, shading, drop caps (all on the paragraph element) */
+.docx-page p[data-fx-bdr] {
+	border-top: var(--fx-bt, none);
+	border-bottom: var(--fx-bb, none);
+	padding-top: var(--fx-pt, 0px);
+	padding-bottom: var(--fx-pb, 0px);
+	background-clip: padding-box;
+}
+.docx-page p[data-fx-dropcap] { float: left; }
+
+/* multi column sections */
+.docx-cols { column-fill: balance; }
+.docx-cols > p:first-child { margin-top: 0; }
+
+/* ---- page view */
+.docx-page.docx-paged {
+	position: relative;
+	isolation: isolate;
+	background: transparent;
+	box-shadow: none;
+	min-height: 0;
+}
+.docx-pg-probe { position: absolute; left: 0; top: 0; width: 1000px; height: 0; visibility: hidden; pointer-events: none; }
+.docx-page.docx-paged > .docx-header,
+.docx-page.docx-paged > .docx-footer { display: none; }
+.docx-pg-sheets { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: -1; pointer-events: none; }
+.docx-sheet {
+	position: absolute;
+	background: #ffffff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 4px 18px rgba(0, 0, 0, 0.08);
+	overflow: hidden;
+}
+.docx-sheet.is-blank::after { content: "Blank page"; position: absolute; left: 0; right: 0; top: 45%; text-align: center; color: #bbb; font: 12px sans-serif; }
+.docx-watermark { position: absolute; left: 50%; top: 50%; white-space: nowrap; pointer-events: none; user-select: none; }
+.docx-watermark span { font-size: 96px; font-weight: 700; letter-spacing: 0.02em; }
+.docx-watermark img { max-width: 80%; display: block; }
+.docx-paged .docx-body { display: flow-root; position: relative; }
+
+/* pushes, split floats and padded rows live in the editor's decoration sheet (deco.ts) */
+.docx-paged .docx-pagebreak { margin: 0; border: 0; height: 0; }
+
+/* headers and footers on every page */
+.docx-pg-hf { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 1; }
+.docx-hf { position: absolute; outline: none; caret-color: #000; min-height: 1em; }
+.docx-hf p { margin: 0; }
+.docx-hf-measure { visibility: hidden; left: -100000px; top: 0; }
+.docx-editor.is-editing .docx-hf:hover { box-shadow: 0 0 0 1px rgba(66, 133, 244, 0.25); }
+.docx-editor.is-editing .docx-hf:focus-within { box-shadow: 0 0 0 1px rgba(66, 133, 244, 0.6); }
+.docx-hf [data-pgnum] { font-size: 0 !important; display: inline !important; }
+.docx-hf [data-pgnum]::after { content: attr(data-pgnum); font-size: var(--pgfs, 9pt); }
+.docx-hf [data-wm] { display: none !important; }
+.docx-hf .docx-field:not([data-pgnum]) { display: none; }
+
+/* toolbar */
+.docx-page-label { font-size: var(--font-ui-smaller); color: var(--text-muted); padding: 0 4px; white-space: nowrap; }
+.docx-menu {
+	position: absolute;
+	z-index: 30;
+	min-width: 180px;
+	padding: 4px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+	font-size: var(--font-ui-small);
+}
+.docx-editor { position: relative; }
+.docx-menu-item { padding: 5px 10px; border-radius: 4px; cursor: pointer; color: var(--text-normal); }
+.docx-menu-item:hover { background: var(--background-modifier-hover, rgba(0, 0, 0, 0.06)); }
+.docx-menu-item.is-disabled { opacity: 0.4; cursor: default; }
+.docx-menu-item.is-disabled:hover { background: none; }
+
+/* page setup dialog */
+.docx-dialog-backdrop { position: absolute; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.25); display: flex; align-items: flex-start; justify-content: center; padding-top: 60px; }
+.docx-dialog { background: var(--background-primary); color: var(--text-normal); border: 1px solid var(--background-modifier-border); border-radius: 8px; padding: 14px 16px; width: 340px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2); font-size: var(--font-ui-small); display: flex; flex-direction: column; gap: 8px; }
+.docx-dialog-title { font-weight: 600; font-size: 1.1em; }
+.docx-dialog-sub { color: var(--text-muted); margin-top: -6px; }
+.docx-dialog-head { font-weight: 600; margin-top: 4px; }
+.docx-dialog-row { display: flex; gap: 12px; }
+.docx-dialog-row label { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.docx-dialog-row label:has(input[type=radio]) { flex-direction: row; align-items: center; gap: 6px; }
+.docx-dialog input[type=number] { width: 100%; }
+.docx-dialog-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+
+/* ---- printing: only the pages */
+@media screen { .docx-print-root { display: none !important; } }
+@media print {
+	html.docx-printing-html, body.docx-printing { height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+	body.docx-printing > *:not(.docx-print-root) { display: none !important; }
+	.docx-print-root { display: block !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	.docx-print-page { position: relative; overflow: hidden; contain: strict; break-after: page; break-inside: avoid; margin: 0; padding: 0; background: #fff; }
+	.docx-print-page:last-child { break-after: auto; }
+	.docx-print-root .docx-sheet { box-shadow: none !important; }
+	.docx-print-root .docx-hf { box-shadow: none !important; }
+	.docx-print-root .docx-table:not(.docx-bordered) td { border-color: transparent !important; }
+}
+.docx-occluder {
+	position: absolute;
+	pointer-events: none;
+	background: linear-gradient(to bottom, #fff 0, #fff var(--occ-a), var(--background-secondary, #e9e9ec) var(--occ-a), var(--background-secondary, #e9e9ec) var(--occ-b), #fff var(--occ-b), #fff 100%);
+}
+@media print { .docx-occluder { background: #fff !important; } }
+/* Word tables have no vertical margins */
+.docx-page .docx-table { margin-top: 0; margin-bottom: 0; }
+/* exact line spacing: only the paragraph's own line height sets the pitch (runs of other sizes do not grow the line) */
+.docx-page p[data-fx-exact] span { line-height: 0; }
+.docx-page p[data-fx-exact] span.docx-atomic { line-height: normal; }
+/* tab leaders */
+.docx-leaders { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 0; }
+.docx-leader { position: absolute; height: 0; border-bottom: 1.5px dotted #000; }
+.docx-leader-hyphen { border-bottom-style: dashed; border-bottom-width: 1px; }
+.docx-leader-underscore { border-bottom-style: solid; border-bottom-width: 1px; }
+.docx-page:not(.docx-paged) { position: relative; }
+/* in page view a page break or section break is the page end itself: no inline markers */
+.docx-paged .docx-pagebreak::after { display: none; }
+.docx-paged p[data-sectbreak]::after { display: none; }

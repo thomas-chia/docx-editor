@@ -1,0 +1,239 @@
+/* ribbon: tab strip over one row of controls (src/ribbon.ts) */
+.docx-toolbar.docx-ribbon {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0;
+	padding: 0;
+	position: relative;
+}
+.docx-toolbar.docx-ribbon, .docx-toolbar.docx-ribbon * { box-sizing: border-box; }
+.docx-ribbon-picker { display: none; }
+/* arrows over the ends of a row that is wider than the pane */
+.docx-ribbon .docx-ribbon-scroll {
+	position: absolute;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 38px;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--text-muted);
+	cursor: pointer;
+}
+.docx-ribbon .docx-ribbon-scroll[hidden] { display: none; }
+.docx-ribbon .docx-ribbon-scroll[data-dir="left"] { left: 0; justify-content: flex-start; padding-left: 4px; background: linear-gradient(to right, var(--background-primary) 55%, transparent); }
+.docx-ribbon .docx-ribbon-scroll[data-dir="right"] { right: 0; justify-content: flex-end; padding-right: 4px; background: linear-gradient(to left, var(--background-primary) 55%, transparent); }
+.docx-ribbon .docx-ribbon-scroll:hover { color: var(--text-normal); }
+.docx-ribbon .docx-ribbon-scroll .svg-icon { width: 16px; height: 16px; }
+.docx-ribbon-quick {
+	order: 1;
+	display: flex;
+	align-items: center;
+	padding: 3px 4px 3px 6px;
+}
+.docx-ribbon-tabs {
+	order: 2;
+	display: flex;
+	align-self: stretch;
+	align-items: stretch;
+	margin-left: 2px;
+}
+.docx-ribbon-status {
+	order: 3;
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 0 12px 0 8px;
+	white-space: nowrap;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+.docx-ribbon-body {
+	order: 4;
+	flex: 1 0 100%;
+	display: flex;
+	align-items: center;
+	min-height: 38px;
+	padding: 4px 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+	border-top: 1px solid var(--background-modifier-border);
+	scrollbar-width: thin;
+}
+.docx-ribbon-body::-webkit-scrollbar { height: 4px; }
+.docx-ribbon-body::-webkit-scrollbar-thumb { background: var(--background-modifier-border); border-radius: 2px; }
+.docx-ribbon-panel { display: none; }
+.docx-ribbon-panel.is-active { display: contents; }
+
+/* tabs */
+.docx-ribbon .docx-ribbon-tab {
+	position: relative;
+	display: flex;
+	align-items: center;
+	height: auto;
+	min-height: 32px;
+	padding: 0 11px;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	font-family: inherit;
+	font-size: var(--font-ui-small);
+	font-weight: 500;
+	color: var(--text-muted);
+	cursor: pointer;
+	white-space: nowrap;
+}
+.docx-ribbon .docx-ribbon-tab:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
+.docx-ribbon .docx-ribbon-tab:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.docx-ribbon .docx-ribbon-tab.is-active,
+.docx-editor:not(.is-editing) .docx-ribbon .docx-ribbon-tab[data-tab="view"] { color: var(--text-normal); background: transparent; }
+.docx-ribbon .docx-ribbon-tab.is-active::after,
+.docx-editor:not(.is-editing) .docx-ribbon .docx-ribbon-tab[data-tab="view"]::after {
+	content: "";
+	position: absolute;
+	left: 9px;
+	right: 9px;
+	bottom: 0;
+	height: 2px;
+	border-radius: 2px 2px 0 0;
+	background: var(--interactive-accent);
+}
+
+/* groups: a thin rule between groups; the first group's rule sits outside the scrolling row and is clipped */
+.docx-ribbon .docx-group,
+.docx-ribbon .docx-group + .docx-group {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 1px;
+	height: 30px;
+	margin-left: -1px;
+	padding: 0 7px;
+	border-left: 1px solid var(--background-modifier-border);
+}
+.docx-ribbon .docx-ribbon-quick > .docx-group,
+.docx-ribbon .docx-ribbon-status > .docx-group { margin: 0; padding: 0; border: 0; height: auto; }
+.docx-ribbon .docx-group:empty { display: none; }
+
+/* controls: one height for buttons, boxes and menus */
+.docx-ribbon .docx-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	height: 28px !important;
+	min-width: 28px;
+	padding: 0 5px !important;
+	margin: 0;
+	border: 0;
+	border-radius: var(--radius-s, 4px);
+	background: transparent;
+	color: var(--icon-color, var(--text-muted));
+	line-height: 1;
+}
+.docx-ribbon .docx-btn:hover:not(:disabled) { background: var(--background-modifier-hover); color: var(--icon-color-hover, var(--text-normal)); }
+.docx-ribbon .docx-btn.is-active { background: var(--background-modifier-active-hover, var(--background-modifier-hover)); color: var(--text-accent, var(--text-normal)); }
+.docx-ribbon .docx-btn .svg-icon { width: var(--icon-size, 18px); height: var(--icon-size, 18px); flex: 0 0 auto; }
+.docx-ribbon .docx-btn.fmt-narrow { min-width: 16px; padding: 0 1px !important; }
+.docx-ribbon .docx-btn.fmt-narrow .svg-icon { width: 14px; height: 14px; }
+.docx-ribbon select {
+	height: 28px;
+	min-height: 28px;
+	padding-top: 0;
+	padding-bottom: 0;
+	font-size: var(--font-ui-small);
+	text-overflow: ellipsis;
+}
+.docx-ribbon .docx-style-select { width: 128px; max-width: 128px; margin-right: 2px; }
+.docx-ribbon .fmt-font { width: 124px; max-width: 124px; }
+.docx-ribbon .fmt-size { height: 28px; width: 38px; margin-left: 3px; }
+.docx-ribbon .docx-zoom-label { height: 28px !important; min-width: 46px; padding: 0 4px !important; border: 0; border-radius: var(--radius-s, 4px); cursor: pointer; }
+.docx-ribbon .docx-zoom-label:hover { background: var(--background-modifier-hover) !important; color: var(--text-normal); }
+.docx-ribbon .docx-status { margin-left: 0; }
+.docx-ribbon .docx-page-label { padding: 0; }
+
+/* text labels beside the icons outside Home, where the row has room (as in Word); the
+   label is a pseudo element so setIcon and the aria-label are untouched */
+.docx-ribbon:not(.is-compact) .docx-ribbon-panel:not([data-tab="home"]) .docx-btn::before {
+	content: var(--docx-label, none);
+	order: 1;
+	margin: 0 2px 0 5px;
+	font-size: var(--font-ui-small);
+	color: var(--text-normal);
+	white-space: nowrap;
+}
+.docx-ribbon:not(.is-compact) .docx-ribbon-panel:not([data-tab="home"]) .docx-btn:disabled::before { color: var(--text-muted); }
+.docx-ribbon .docx-btn[data-count]::after { order: 2; }
+.docx-btn[data-key="tblInsert"] { --docx-label: "Table"; }
+.docx-btn[data-key="tblMenu"] { --docx-label: "Edit table"; }
+.docx-btn[data-key="objImage"] { --docx-label: "Picture"; }
+.docx-btn[data-key="objLink"] { --docx-label: "Link"; }
+.docx-btn[data-key="objMore"] { --docx-label: "Notes"; }
+.docx-btn[data-key="cmaddInsert"] { --docx-label: "Comment"; }
+.docx-btn[data-key="fmt-pagebreak"] { --docx-label: "Page break"; }
+.docx-btn[data-key="layoutHeader"] { --docx-label: "Header"; }
+.docx-btn[data-key="layoutFooter"] { --docx-label: "Footer"; }
+.docx-btn[data-key="teSymbol"] { --docx-label: "Symbol"; }
+.docx-btn[data-key="layoutmenu"] { --docx-label: "Page setup"; }
+.docx-btn[data-key="fmt-breaks"] { --docx-label: "Breaks"; }
+.docx-btn[data-key="track"] { --docx-label: "Track changes"; }
+.docx-btn[data-key="review"] { --docx-label: "Review"; }
+.docx-btn[data-key="cmadd"] { --docx-label: "New comment"; }
+.docx-btn[data-key="cmpanel"] { --docx-label: "Comments"; }
+.docx-btn[data-key="history"] { --docx-label: "Backups"; }
+.docx-btn[data-key="pageview"] { --docx-label: "Web view"; }
+.docx-btn[data-key="pageview"].is-active { --docx-label: "Page view"; }
+.docx-btn[data-key="outline"] { --docx-label: "Outline"; }
+.docx-btn[data-key="searchDocx"] { --docx-label: "Search"; }
+.docx-btn[data-key="layoutPrint"] { --docx-label: "Print"; }
+.docx-btn[data-key="layoutPdf"] { --docx-label: "PDF"; }
+.docx-btn[data-key="ext"] { --docx-label: "Open in app"; }
+.docx-ribbon .docx-ribbon-panel:not([data-tab="home"]) .docx-btn.is-active::before { color: var(--text-accent, var(--text-normal)); }
+
+/* reading mode: only View, whose row also carries what works without editing (View first) */
+.docx-editor:not(.is-editing) .docx-ribbon-tab:not([data-tab="view"]) { display: none; }
+.docx-editor:not(.is-editing) .docx-ribbon-panel { display: contents; }
+.docx-editor:not(.is-editing) .docx-ribbon-panel[data-tab="view"] > .docx-group { order: -1; }
+.docx-editor:not(.is-editing) .docx-ribbon .docx-edit-only,
+.docx-editor:not(.is-editing) .docx-ribbon .docx-group:not(:has(> :not(.docx-edit-only))) { display: none; }
+/* page setup and headers need editing; print and PDF already sit in View */
+.docx-editor:not(.is-editing) .docx-ribbon .docx-layout-group { display: none; }
+.docx-editor:not(.is-editing) .docx-quick-group .docx-btn:disabled:not([aria-label="Edit document"]) { display: none; }
+.docx-editor:not(.is-editing) .docx-ribbon-picker { display: none !important; }
+
+/* compact (narrow panes, phones): a tab picker and every control on one row that scrolls sideways */
+.docx-toolbar.docx-ribbon.is-compact {
+	flex-wrap: nowrap;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 3px 0;
+	scrollbar-width: none;
+}
+.docx-toolbar.docx-ribbon.is-compact::-webkit-scrollbar { display: none; }
+.docx-toolbar.docx-ribbon.is-compact > * { flex: 0 0 auto; }
+.docx-ribbon.is-compact .docx-ribbon-picker { display: block; order: -3; width: auto; margin-left: 6px; font-weight: 500; }
+.docx-ribbon.is-compact .docx-ribbon-quick { order: -2; }
+/* phones: bold, italic, underline first, as in Word for phones */
+.docx-ribbon.is-compact .docx-bius-group { order: -1; }
+.docx-ribbon.is-compact .docx-ribbon-tabs { display: none; }
+.docx-ribbon.is-compact .docx-ribbon-body { display: contents; }
+.docx-ribbon.is-compact .docx-ribbon-status { order: 5; padding-left: 10px; }
+
+/* phones and tablets: finger sized targets */
+.is-mobile .docx-ribbon .docx-btn { height: 36px !important; min-width: 36px; }
+.is-mobile .docx-ribbon .docx-zoom-label { height: 36px !important; }
+.is-mobile .docx-ribbon .docx-group,
+.is-mobile .docx-ribbon .docx-group + .docx-group { height: 38px; padding: 0 5px; }
+.is-mobile .docx-ribbon .docx-ribbon-quick > .docx-group,
+.is-mobile .docx-ribbon .docx-ribbon-status > .docx-group { padding: 0; height: auto; }
+.is-mobile .docx-ribbon select,
+.is-mobile .docx-ribbon .fmt-size { height: 36px; min-height: 36px; }
+.is-mobile .docx-ribbon .docx-btn.fmt-narrow { min-width: 32px; }

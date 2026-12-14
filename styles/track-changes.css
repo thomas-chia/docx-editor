@@ -1,0 +1,56 @@
+/* tracked changes: live markup (Word style) and the review menu */
+.docx-tc-ins, .docx-tc-moveTo {
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+}
+.docx-tc-ins, .docx-tc-ins span[data-rid] { color: #1a5fb4 !important; text-decoration-color: #1a5fb4; }
+.docx-tc-del, .docx-tc-moveFrom { text-decoration-line: line-through; }
+.docx-tc-del, .docx-tc-del span[data-rid] { color: #c01c28 !important; text-decoration-color: #c01c28; }
+.docx-tc-moveTo, .docx-tc-moveTo span[data-rid] { color: #26a269 !important; text-decoration-style: double; }
+.docx-tc-moveFrom, .docx-tc-moveFrom span[data-rid] { color: #26a269 !important; text-decoration-style: double; }
+.docx-tc-del .docx-atomic img, .docx-tc-moveFrom .docx-atomic img { opacity: 0.45; outline: 2px solid #c01c28; }
+.docx-tc-ins .docx-atomic img { outline: 2px solid #1a5fb4; }
+/* paragraph marks inserted or deleted */
+.docx-body p[data-tpm^='{"k":"ins"']::after, .docx-body p[data-tpm^='{"k":"moveTo"']::after {
+	content: "\00b6"; color: #1a5fb4; text-decoration: underline; font-weight: 400; font-style: normal;
+}
+.docx-body p[data-tpm^='{"k":"del"']::after, .docx-body p[data-tpm^='{"k":"moveFrom"']::after {
+	content: "\00b6"; color: #c01c28; text-decoration: line-through; font-weight: 400; font-style: normal;
+}
+/* formatting changes: subtle dotted underline */
+.docx-body span[data-tfc^="{"] { border-bottom: 1px dotted #8e44ad; }
+/* change bar in the margin */
+.docx-body p[data-tpm^="{"], .docx-body p[data-tpc^="{"], .docx-body p:has(span[data-tc]), .docx-body p:has(span[data-tfc^="{"]) {
+	box-shadow: -7px 0 0 -5px #8a8f98;
+}
+.docx-btn[data-count]::after {
+	content: attr(data-count);
+	margin-left: 3px;
+	font-size: 10px;
+	color: var(--text-muted);
+}
+.docx-track-menu {
+	position: fixed;
+	z-index: 50;
+	display: flex;
+	flex-direction: column;
+	min-width: 180px;
+	padding: 4px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+.docx-track-item {
+	text-align: left;
+	padding: 4px 10px !important;
+	height: auto !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	font-size: var(--font-ui-small);
+	color: var(--text-normal);
+	cursor: pointer;
+	border: 0;
+}
+.docx-track-item:hover { background: var(--background-modifier-hover, rgba(0, 0, 0, 0.06)) !important; }
+.docx-track-sep { height: 1px; margin: 3px 2px; background: var(--background-modifier-border); }

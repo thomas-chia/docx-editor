@@ -1,0 +1,72 @@
+/* text editing tools: find bar, symbols popover, format painter */
+.docx-editor { position: relative; }
+
+::highlight(docx-find) { background-color: rgba(255, 213, 0, 0.45); }
+::highlight(docx-find-current) { background-color: rgba(255, 140, 0, 0.85); color: #000; }
+
+.docx-find-bar {
+	position: absolute;
+	right: 22px;
+	z-index: 20;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 6px 8px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+	font-size: var(--font-ui-small);
+}
+.docx-find-bar[hidden] { display: none; }
+.docx-find-row { display: flex; align-items: center; gap: 3px; }
+.docx-replace-row { display: none; }
+.docx-find-bar.is-replace .docx-replace-row { display: flex; }
+.docx-find-input { width: 200px; height: 26px; font-size: var(--font-ui-small); }
+.docx-find-count { min-width: 66px; padding: 0 4px; color: var(--text-muted); font-size: var(--font-ui-smaller); white-space: nowrap; text-align: center; }
+.docx-find-count.is-empty { color: var(--text-error, #c62828); }
+.docx-find-btn {
+	padding: 2px 5px !important;
+	height: 24px !important;
+	min-width: 24px;
+	background: transparent;
+	box-shadow: none !important;
+	font-size: var(--font-ui-smaller);
+	cursor: pointer;
+}
+.docx-find-btn.is-active { background: var(--interactive-accent, #7b5cff); color: var(--text-on-accent, #fff); }
+.docx-find-text { padding: 2px 8px !important; }
+
+.docx-editor.docx-painting .docx-body { cursor: copy; }
+
+.docx-symbols {
+	position: absolute;
+	z-index: 21;
+	width: 340px;
+	max-height: 380px;
+	display: flex;
+	flex-direction: column;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+.docx-symbols[hidden] { display: none; }
+.docx-symbols-head { display: flex; gap: 4px; padding: 6px; border-bottom: 1px solid var(--background-modifier-border); }
+.docx-symbols-search { flex: 1; height: 26px; font-size: var(--font-ui-small); }
+.docx-symbols-list { overflow-y: auto; padding: 4px 6px 8px; }
+.docx-symbols-title { font-size: var(--font-ui-smaller); color: var(--text-muted); margin: 6px 0 2px; }
+.docx-symbols-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; }
+.docx-sym {
+	height: 28px !important;
+	padding: 0 !important;
+	font-size: 16px;
+	background: transparent;
+	box-shadow: none !important;
+	border: 1px solid transparent;
+	cursor: pointer;
+	overflow: hidden;
+}
+.docx-sym:hover { border-color: var(--background-modifier-border); background: var(--background-secondary); }
+.docx-symbols-empty { padding: 12px; color: var(--text-muted); }
+.docx-scroller:focus { outline: none; }

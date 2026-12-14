@@ -1,0 +1,44 @@
+/* ---- Obsidian integration: search modal, embeds, outline, navigation ---- */
+
+/* search results */
+.docx-search-result { display: flex; flex-direction: column; gap: 2px; }
+.docx-search-file { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.docx-search-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.docx-search-path { color: var(--text-faint); font-size: var(--font-ui-smaller); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.docx-search-heading { color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.docx-search-heading::before { content: "§ "; }
+.docx-search-snippet { color: var(--text-normal); font-size: var(--font-ui-small); line-height: 1.4; overflow-wrap: anywhere; }
+.docx-search-mark { background: var(--text-highlight-bg); border-radius: 2px; }
+
+/* matches and headings reached by search, links and the outline (CSS Custom Highlight API) */
+::highlight(docx-nav-match) { background-color: rgba(255, 208, 0, 0.55); }
+
+/* embeds */
+.internal-embed.docx-embed-host { display: block; }
+.docx-embed { border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m, 8px); background: var(--background-secondary); overflow: hidden; }
+.docx-embed-header { display: flex; align-items: center; gap: 6px; padding: 4px 10px; font-size: var(--font-ui-small); border-bottom: 1px solid var(--background-modifier-border); background: var(--background-primary); }
+.docx-embed-title { font-weight: 600; text-decoration: none; }
+.docx-embed-scroller { max-height: 640px; overflow: auto; padding: 12px; }
+.docx-embed-page.docx-page { min-height: 0; cursor: auto; }
+.docx-embed.is-section .docx-embed-page { padding-top: 24px !important; padding-bottom: 24px !important; }
+.docx-embed-missing, .docx-embed-error { padding: 10px; color: var(--text-muted); font-size: var(--font-ui-small); }
+.popover .docx-embed-scroller { max-height: 380px; }
+
+/* outline */
+.docx-outline-list { padding: 4px 0; font-size: var(--font-ui-small); }
+.docx-outline-title { font-weight: 600; padding: 4px 8px 8px; color: var(--text-muted); }
+.docx-outline-item .tree-item-self { padding-top: 3px; padding-bottom: 3px; padding-right: 8px; border-radius: var(--radius-s, 4px); cursor: pointer; line-height: 1.3; }
+.docx-outline-item .tree-item-self:hover { background: var(--background-modifier-hover); }
+.docx-outline-empty { padding: 12px; color: var(--text-muted); }
+
+/* phones and tablets (Obsidian sets body.is-mobile): finger sized toolbar targets */
+.is-mobile .docx-toolbar { gap: 4px 6px; padding: 6px; }
+.is-mobile .docx-group + .docx-group { padding-left: 6px; }
+.is-mobile .docx-toolbar button, .is-mobile .docx-toolbar select { min-height: 36px; }
+.is-mobile .docx-btn { min-width: 36px; }
+/* phones: one row that scrolls sideways instead of many wrapped rows over the page
+   (menus are position: fixed, so the scrolling row does not clip them) */
+.is-phone .docx-toolbar { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.is-phone .docx-toolbar::-webkit-scrollbar { display: none; }
+.is-phone .docx-toolbar > * { flex: 0 0 auto; }
+.is-phone .docx-status { margin-left: 8px; }

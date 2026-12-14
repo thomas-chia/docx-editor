@@ -1,0 +1,14 @@
+.docx-legacy-banner {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 6px 12px;
+	background: var(--background-secondary);
+	border-bottom: 1px solid var(--background-modifier-border);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+.docx-legacy-banner span { flex: 1; }
+.docx-password-modal .docx-password-error { color: var(--text-error); min-height: 1.4em; margin: 6px 0; }
+.docx-password-modal input { width: 100%; }
+.docx-password-modal .docx-password-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }

@@ -1,0 +1,38 @@
+/* backups list and compare view */
+.docx-backup-modal .docx-bk-hint, .docx-backup-modal .docx-bk-empty { color: var(--text-muted); font-size: var(--font-ui-small); }
+.docx-bk-list { display: flex; flex-direction: column; gap: 4px; max-height: 60vh; overflow: auto; }
+.docx-bk-row {
+	display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+	padding: 6px 8px; border: 1px solid var(--background-modifier-border); border-radius: 6px;
+}
+.docx-bk-time { flex: 1 1 auto; font-variant-numeric: tabular-nums; }
+.docx-bk-actions { display: flex; gap: 6px; }
+.docx-bk-confirm { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--font-ui-small); }
+
+.docx-compare-modal { width: min(1100px, 92vw); max-width: 92vw; }
+.docx-cmp { display: flex; flex-direction: column; gap: 8px; font-size: var(--font-ui-small, 13px); }
+.docx-cmp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.docx-cmp-labels { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.docx-cmp-label { display: inline-flex; align-items: center; gap: 5px; }
+.docx-cmp-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.docx-cmp-label.is-old .docx-cmp-swatch { background: rgba(214, 48, 49, 0.55); }
+.docx-cmp-label.is-new .docx-cmp-swatch { background: rgba(0, 150, 80, 0.55); }
+.docx-cmp-stats { color: var(--text-muted); }
+.docx-cmp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+.docx-cmp-btn.is-active { background: var(--interactive-accent); color: var(--text-on-accent, #fff); }
+.docx-cmp-only { display: inline-flex; align-items: center; gap: 4px; }
+.docx-cmp-note { color: var(--text-faint, #999); font-size: var(--font-ui-smaller, 12px); }
+.docx-cmp-body { max-height: 65vh; overflow: auto; border: 1px solid var(--background-modifier-border); border-radius: 6px; background: var(--background-primary); }
+.docx-cmp-row { border-bottom: 1px solid var(--background-modifier-border); line-height: 1.5; }
+.docx-cmp-row.is-current { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.docx-cmp-cell { padding: 4px 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.docx-cmp-body.is-side .docx-cmp-row { display: grid; grid-template-columns: 1fr 1fr; }
+.docx-cmp-body.is-side .docx-cmp-cell.is-left { border-right: 1px solid var(--background-modifier-border); }
+.docx-cmp-cell.is-empty { background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(127, 127, 127, 0.07) 6px 12px); }
+.docx-cmp-row.is-insert { background: rgba(0, 150, 80, 0.06); }
+.docx-cmp-row.is-delete { background: rgba(214, 48, 49, 0.06); }
+.docx-cmp-ins { background: rgba(0, 150, 80, 0.2); text-decoration: none; border-radius: 2px; }
+.docx-cmp-del { background: rgba(214, 48, 49, 0.18); text-decoration: line-through; border-radius: 2px; }
+.docx-cmp-skip { padding: 3px 10px; color: var(--text-muted); font-size: var(--font-ui-smaller, 12px); cursor: pointer; background: var(--background-secondary); border-bottom: 1px solid var(--background-modifier-border); }
+.docx-cmp-skip:hover { color: var(--text-normal); }
+.docx-cmp-empty { padding: 16px; color: var(--text-muted); }

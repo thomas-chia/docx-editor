@@ -1,0 +1,9 @@
+{
+  "id": "docx-editor",
+  "name": "DOCX Editor",
+  "version": "2.2.0",
+  "minAppVersion": "1.4.0",
+  "description": "Open, read and edit Word (.docx) files inside the vault while preserving their original formatting.",
+  "author": "Thomas Chia",
+  "isDesktopOnly": false
+}

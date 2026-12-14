@@ -1,0 +1,117 @@
+/* comments: anchors are highlighted with the CSS Custom Highlight API, never inside paragraph HTML */
+::highlight(docx-comment) { background-color: rgba(255, 196, 0, 0.32); }
+::highlight(docx-comment-resolved) { background-color: rgba(160, 160, 160, 0.18); }
+::highlight(docx-comment-active) { background-color: rgba(255, 166, 0, 0.55); }
+
+.docx-cm-ref { display: none; }
+
+/* margin layout: page and panel side by side */
+.docx-scroller.docx-cm-margin {
+	display: flex;
+	align-items: flex-start;
+	justify-content: safe center;
+	gap: 16px;
+}
+.docx-scroller.docx-cm-margin > .docx-page {
+	margin: 0;
+	flex: 0 0 auto;
+}
+.docx-cm-panel {
+	font-family: var(--font-interface, sans-serif);
+	font-size: var(--font-ui-small, 13px);
+	color: var(--text-normal);
+	white-space: normal;
+}
+.docx-cm-panel.is-margin {
+	position: relative;
+	flex: 0 0 270px;
+	width: 270px;
+	align-self: stretch;
+}
+.docx-cm-panel.is-margin .docx-cm-head { display: none; }
+.docx-cm-panel.is-margin .docx-cm-thread {
+	position: absolute;
+	left: 0;
+	right: 0;
+	transition: top 0.12s ease-out;
+}
+.docx-cm-panel.is-list {
+	max-width: 816px;
+	margin: 20px auto 0;
+}
+.docx-cm-panel.is-list .docx-cm-thread { margin-bottom: 8px; }
+.docx-cm-head {
+	font-weight: 600;
+	margin-bottom: 8px;
+	color: var(--text-muted);
+}
+.docx-cm-thread {
+	box-sizing: border-box;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-left: 3px solid rgba(255, 176, 0, 0.9);
+	border-radius: 6px;
+	padding: 8px 10px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+	cursor: pointer;
+}
+.docx-cm-thread.is-active {
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+	border-left-color: rgba(255, 140, 0, 1);
+}
+.docx-cm-thread.is-resolved { opacity: 0.55; border-left-color: #9a9a9a; }
+.docx-cm-thread.is-resolved.is-active { opacity: 0.85; }
+.docx-cm-thread.is-unanchored { border-left-style: dashed; }
+.docx-cm-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 8px;
+	align-items: baseline;
+}
+.docx-cm-author { font-weight: 600; }
+.docx-cm-date { color: var(--text-muted); font-size: var(--font-ui-smaller, 12px); }
+.docx-cm-badge {
+	font-size: var(--font-ui-smaller, 12px);
+	color: var(--text-muted);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	padding: 0 4px;
+}
+.docx-cm-text { margin-top: 3px; overflow-wrap: anywhere; }
+.docx-cm-text p { margin: 0 0 2px; white-space: pre-wrap; }
+.docx-cm-replies {
+	margin-top: 6px;
+	padding-left: 8px;
+	border-left: 2px solid var(--background-modifier-border);
+}
+.docx-cm-replies .docx-cm-item + .docx-cm-item { margin-top: 6px; }
+.docx-cm-actions {
+	display: flex;
+	gap: 4px;
+	margin-top: 4px;
+	visibility: hidden;
+}
+.docx-cm-thread.is-active .docx-cm-actions,
+.docx-cm-thread:hover .docx-cm-actions { visibility: visible; }
+.docx-editor:not(.is-editing) .docx-cm-actions,
+.docx-editor:not(.is-editing) .docx-cm-editor { display: none; }
+.docx-cm-act {
+	font-size: var(--font-ui-smaller, 12px);
+	padding: 1px 6px !important;
+	height: auto !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: var(--text-muted);
+	cursor: pointer;
+}
+.docx-cm-act:hover { color: var(--text-normal); }
+.docx-cm-editor { margin-top: 6px; }
+.docx-cm-input {
+	width: 100%;
+	box-sizing: border-box;
+	resize: vertical;
+	font: inherit;
+	min-height: 52px;
+}
+.docx-cm-editor-actions { display: flex; gap: 6px; margin-top: 4px; }
+.docx-cm-editor-actions button { font-size: var(--font-ui-smaller, 12px); padding: 2px 10px; height: auto; }

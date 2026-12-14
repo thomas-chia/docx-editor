@@ -1,0 +1,96 @@
+/* tables: borders, shading and margins are inline styles computed from the document */
+.docx-table.docx-tstyled td {
+	border: 1px dashed var(--docx-gridline, transparent);
+	padding: 0;
+	box-sizing: border-box;
+}
+.docx-editor.is-editing .docx-table.docx-tstyled {
+	--docx-gridline: rgba(0, 0, 0, 0.16);
+}
+.docx-table td.docx-gridpad {
+	background: transparent;
+}
+.docx-table td.docx-tsel {
+	background-image: linear-gradient(rgba(66, 133, 244, 0.24), rgba(66, 133, 244, 0.24));
+}
+.docx-table.docx-col-resize,
+.docx-table.docx-col-resize * {
+	cursor: col-resize !important;
+}
+
+/* menu (right click in a cell and the Table toolbar button) */
+.docx-table-menu {
+	position: fixed;
+	z-index: 1000;
+	min-width: 200px;
+	padding: 4px;
+	background: var(--background-primary, #fff);
+	border: 1px solid var(--background-modifier-border, #ccc);
+	border-radius: 6px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+	font-size: var(--font-ui-small, 13px);
+	color: var(--text-normal, #222);
+	user-select: none;
+}
+.docx-table-menu-item {
+	padding: 4px 10px 4px 24px;
+	border-radius: 4px;
+	cursor: pointer;
+	white-space: nowrap;
+	position: relative;
+}
+.docx-table-menu-item:hover {
+	background: var(--background-modifier-hover, rgba(0, 0, 0, 0.06));
+}
+.docx-table-menu-item.is-disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+.docx-table-menu-item.is-disabled:hover {
+	background: transparent;
+}
+.docx-table-menu-item.is-checked::before {
+	content: "✓";
+	position: absolute;
+	left: 8px;
+}
+.docx-table-menu-sep {
+	height: 1px;
+	margin: 4px 2px;
+	background: var(--background-modifier-border, #ddd);
+}
+
+/* insert table grid picker */
+.docx-table-picker {
+	position: fixed;
+	z-index: 1000;
+	padding: 6px;
+	background: var(--background-primary, #fff);
+	border: 1px solid var(--background-modifier-border, #ccc);
+	border-radius: 6px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+	outline: none;
+	user-select: none;
+}
+.docx-table-picker-grid {
+	display: grid;
+	grid-template-columns: repeat(10, 16px);
+	gap: 2px;
+}
+.docx-table-picker-cell {
+	width: 16px;
+	height: 16px;
+	border: 1px solid var(--background-modifier-border, #bbb);
+	box-sizing: border-box;
+	cursor: pointer;
+}
+.docx-table-picker-cell.is-on {
+	background: rgba(66, 133, 244, 0.35);
+	border-color: rgba(66, 133, 244, 0.8);
+}
+.docx-table-picker-label {
+	margin-top: 4px;
+	font-size: var(--font-ui-smaller, 12px);
+	color: var(--text-muted, #777);
+	text-align: center;
+}
